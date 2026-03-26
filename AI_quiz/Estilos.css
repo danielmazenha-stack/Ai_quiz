@@ -1,0 +1,27 @@
+:root{
+	--bg:#f4f7fb;
+	--card:#ffffff;
+	--accent:#2b6cb0;
+	--correct:#38a169;
+	--wrong:#e53e3e;
+	--text:#1a202c;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;background:var(--bg);color:var(--text);display:flex;align-items:center;justify-content:center;min-height:100vh}
+.quiz{width:min(720px,94%);}
+.quiz-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.quiz-header h1{margin:0;font-size:1.4rem}
+.card{background:var(--card);padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(20,20,40,0.06)}
+.question{font-size:1.1rem;margin:0 0 16px}
+.answers{display:grid;gap:10px}
+.btn{background:var(--accent);color:white;border:0;padding:10px 14px;border-radius:8px;cursor:pointer}
+.btn.secondary{background:#edf2f7;color:var(--text)}
+.answer{padding:12px 14px;border-radius:8px;border:1px solid #e2e8f0;background:#fff;cursor:pointer;text-align:left}
+.answer:hover{transform:translateY(-2px);transition:transform .12s}
+.answer.correct{background:rgba(56,161,105,0.12);border-color:var(--correct)}
+.answer.wrong{background:rgba(229,62,62,0.08);border-color:var(--wrong)}
+.answer.disabled{opacity:0.7;cursor:not-allowed}
+.controls{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.result{margin-top:12px;padding:12px;border-radius:8px;background:var(--card);box-shadow:0 4px 12px rgba(10,10,30,0.04)}
+.hidden{display:none}
+@media (max-width:480px){.question{font-size:1rem}.quiz{width:100%}}
