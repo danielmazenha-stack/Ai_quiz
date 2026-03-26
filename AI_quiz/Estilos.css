@@ -9,6 +9,11 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;background:var(--bg);color:var(--text);display:flex;align-items:center;justify-content:center;min-height:100vh}
 .quiz{width:min(720px,94%);}
+.quiz{position:relative;z-index:1}
+
+/* Fundo dinâmico em duas camadas para crossfade */
+.bg-layer{position:fixed;inset:0;background-size:cover;background-position:center center;transition:opacity .6s ease;opacity:0;pointer-events:none;z-index:0}
+.bg-layer:first-child{opacity:1}
 .quiz-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .quiz-header h1{margin:0;font-size:1.4rem}
 .card{background:var(--card);padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(20,20,40,0.06)}

@@ -16,6 +16,29 @@ const nextBtn = document.getElementById('nextBtn');
 const restartBtn = document.getElementById('restartBtn');
 const resultEl = document.getElementById('result');
 
+
+const bgA = document.getElementById('bgA');
+const bgB = document.getElementById('bgB');
+let frontBg = bgA, backBg = bgB;
+
+
+const bgImages = [
+  'https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1400&q=80',
+  'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80',
+  'https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=1400&q=80',
+  'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=80'
+];
+
+function changeBackground(index){
+  if (!frontBg || !backBg) return;
+  const url = `url("${bgImages[index % bgImages.length]}")`;
+  backBg.style.backgroundImage = url;
+  backBg.style.opacity = '1';
+  frontBg.style.opacity = '0';
+  // trocar referências
+  const tmp = frontBg; frontBg = backBg; backBg = tmp;
+}
+
 function renderQuestion(){
   const item = questions[current];
   questionEl.textContent = item.q;
@@ -33,6 +56,7 @@ function renderQuestion(){
   scoreEl.textContent = `Acertos: ${score}`;
   nextBtn.disabled = true;
   resultEl.classList.add('hidden');
+  changeBackground(current);
 }
 
 function selectAnswer(e){
